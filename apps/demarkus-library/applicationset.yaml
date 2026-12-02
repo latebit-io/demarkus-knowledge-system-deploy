@@ -55,7 +55,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-library
-        targetRevision: 0.54.3
+        targetRevision: 0.55.0
         helm:
           releaseName: demarkus-library
           values: |
@@ -416,8 +416,13 @@ spec:
             # values.
             # 0.54.3 (library #125): Enter in the address bar on the same
             # #fragment URL scrolls only the focused pane too. No new values.
+            # 0.54.4 (library #127): code blocks and diagrams follow the
+            # room's color-scheme, a theme's `only dark` included. No new values.
+            # 0.55.0 (library #128): a nav switch pins light or dark per reader
+            # (cookie; hidden where a theme forces a scheme); the nav wraps on
+            # narrow screens; htmx 4.0.2. No new values.
             image:
-              tag: "0.54.3"
+              tag: "0.55.0"
 
             # Sessions cross replicas on the shared sealing key; the
             # librarian's conversations stay per pod, pinned by the Ingress
