@@ -32,7 +32,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-knowledge-server
-        targetRevision: 0.97.1
+        targetRevision: 0.98.0
         helm:
           releaseName: knowledge
           values: |
@@ -255,7 +255,13 @@ spec:
               # version with over 1024 bytes of metadata is unreadable by
               # 0.97.0, on a replica mid-roll and after a rollback, so
               # rollback to 0.97.0 is safe only until one is written.
-              tag: "0.97.1"
+              # 0.98.0 (demarkus #774): WATCH replays a backlog to a cursorless
+              # subscribe and stamps each event with when it happened; an
+              # archive slot records its own time (at). No values or config
+              # change. Store format: 0.97.x refuses a slot with at, so mid-roll
+              # an old pod stops following once a new pod archives: archive
+              # nothing during the roll. No rollback past 0.98.0 once one lands.
+              tag: "0.98.0"
 
             # No pre-install Job: writes go through the gateway and the
             # federation deriver in process, so no world needs a token Secret.
