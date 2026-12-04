@@ -32,7 +32,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-knowledge-server
-        targetRevision: 0.98.0
+        targetRevision: 0.98.1
         helm:
           releaseName: knowledge
           values: |
@@ -261,7 +261,11 @@ spec:
               # change. Store format: 0.97.x refuses a slot with at, so mid-roll
               # an old pod stops following once a new pod archives: archive
               # nothing during the roll. No rollback past 0.98.0 once one lands.
-              tag: "0.98.0"
+              # 0.98.1 (demarkus #777): a backlog starts at the oldest slot the
+              # store still holds, so a cursorless subscribe replays on a young
+              # or pruned world; the newest 4096 changes outlive slotRetention.
+              # No values, config or store format change; rollback to 0.98.0 safe.
+              tag: "0.98.1"
 
             # No pre-install Job: writes go through the gateway and the
             # federation deriver in process, so no world needs a token Secret.
