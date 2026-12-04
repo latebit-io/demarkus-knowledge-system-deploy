@@ -55,7 +55,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-library
-        targetRevision: 0.55.0
+        targetRevision: 0.55.1
         helm:
           releaseName: demarkus-library
           values: |
@@ -421,8 +421,12 @@ spec:
             # 0.55.0 (library #128): a nav switch pins light or dark per reader
             # (cookie; hidden where a theme forces a scheme); the nav wraps on
             # narrow screens; htmx 4.0.2. No new values.
+            # 0.55.1 (library #130): recent activity is ordered by when the
+            # world stamped each write, and a restarted pod refills it from
+            # the watch backlog, so every replica lists the same writes.
+            # Needs knowledge 0.98.0. No new values.
             image:
-              tag: "0.55.0"
+              tag: "0.55.1"
 
             # Sessions cross replicas on the shared sealing key; the
             # librarian's conversations stay per pod, pinned by the Ingress
