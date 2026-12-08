@@ -32,7 +32,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-knowledge-server
-        targetRevision: 0.98.1
+        targetRevision: 0.99.0
         helm:
           releaseName: knowledge
           values: |
@@ -265,7 +265,10 @@ spec:
               # store still holds, so a cursorless subscribe replays on a young
               # or pruned world; the newest 4096 changes outlive slotRetention.
               # No values, config or store format change; rollback to 0.98.0 safe.
-              tag: "0.98.1"
+              # 0.99.0 (demarkus #780): LOOKUP reports total, the readable
+              # match count before limit. No values, config or store format
+              # change; rollback to 0.98.1 safe.
+              tag: "0.99.0"
 
             # No pre-install Job: writes go through the gateway and the
             # federation deriver in process, so no world needs a token Secret.
