@@ -55,7 +55,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-library
-        targetRevision: 0.55.1
+        targetRevision: 0.56.0
         helm:
           releaseName: demarkus-library
           values: |
@@ -425,8 +425,11 @@ spec:
             # world stamped each write, and a restarted pod refills it from
             # the watch backlog, so every replica lists the same writes.
             # Needs knowledge 0.98.0. No new values.
+            # 0.56.0 (library #131): the floor shows each world's document
+            # count from LOOKUP total (knowledge 0.99.0); an older server
+            # falls back to the sampled count. No new values.
             image:
-              tag: "0.55.1"
+              tag: "0.56.0"
 
             # Sessions cross replicas on the shared sealing key; the
             # librarian's conversations stay per pod, pinned by the Ingress
