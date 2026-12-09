@@ -55,7 +55,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-library
-        targetRevision: 0.56.0
+        targetRevision: 0.56.1
         helm:
           releaseName: demarkus-library
           values: |
@@ -428,8 +428,11 @@ spec:
             # 0.56.0 (library #131): the floor shows each world's document
             # count from LOOKUP total (knowledge 0.99.0); an older server
             # falls back to the sampled count. No new values.
+            # 0.56.1 (library #132): the world map caption and the
+            # librarian's map tool count the world from LOOKUP total, not
+            # the 500 rows read. No new values.
             image:
-              tag: "0.56.0"
+              tag: "0.56.1"
 
             # Sessions cross replicas on the shared sealing key; the
             # librarian's conversations stay per pod, pinned by the Ingress
