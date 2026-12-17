@@ -55,7 +55,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-library
-        targetRevision: 0.56.1
+        targetRevision: 0.58.0
         helm:
           releaseName: demarkus-library
           values: |
@@ -431,8 +431,11 @@ spec:
             # 0.56.1 (library #132): the world map caption and the
             # librarian's map tool count the world from LOOKUP total, not
             # the 500 rows read. No new values.
+            # 0.57.0 (library #133) adds the Printed Atlas theme.
+            # 0.58.0 (library #134) updates Reader, navigation, Activity
+            # and the Librarian's reading path. No new values.
             image:
-              tag: "0.56.1"
+              tag: "0.58.0"
 
             # Sessions cross replicas on the shared sealing key; the
             # librarian's conversations stay per pod, pinned by the Ingress
