@@ -55,7 +55,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-library
-        targetRevision: 0.58.0
+        targetRevision: 0.58.3
         helm:
           releaseName: demarkus-library
           values: |
@@ -434,8 +434,11 @@ spec:
             # 0.57.0 (library #133) adds the Printed Atlas theme.
             # 0.58.0 (library #134) updates Reader, navigation, Activity
             # and the Librarian's reading path. No new values.
+            # 0.58.1 (library #136) keeps code and tables within the Reader
+            # page and preserves the reading position across layout changes.
+            # 0.58.3 (library #138, #139): reliable saves, cleared fields stay cleared.
             image:
-              tag: "0.58.0"
+              tag: "0.58.3"
 
             # Sessions cross replicas on the shared sealing key; the
             # librarian's conversations stay per pod, pinned by the Ingress
