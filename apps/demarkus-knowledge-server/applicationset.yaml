@@ -32,7 +32,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-knowledge-server
-        targetRevision: 0.106.0
+        targetRevision: 0.107.0
         helm:
           releaseName: knowledge
           values: |
@@ -269,7 +269,8 @@ spec:
               # match count before limit. No values, config or store format
               # change; rollback to 0.98.1 safe.
               # 0.106.0 (demarkus #828): no config or store change; sets GOMEMLIMIT.
-              tag: "0.106.0"
+              # 0.107.0 (demarkus #833): no config or store change; rollback safe.
+              tag: "0.107.0"
 
             # No pre-install Job: writes go through the gateway and the
             # federation deriver in process, so no world needs a token Secret.
