@@ -55,7 +55,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-library
-        targetRevision: 0.58.4
+        targetRevision: 0.58.5
         helm:
           releaseName: demarkus-library
           values: |
@@ -438,8 +438,10 @@ spec:
             # page and preserves the reading position across layout changes.
             # 0.58.3 (library #138, #139): reliable saves, cleared fields stay cleared.
             # 0.58.4 (library #140): searches with mark_lookup; needs knowledge 0.107.0.
+            # 0.58.5 (library #141): keeps a world's branding 15 minutes while
+            # following its changes. No new values; rollback to 0.58.4 safe.
             image:
-              tag: "0.58.4"
+              tag: "0.58.5"
 
             # Sessions cross replicas on the shared sealing key; the
             # librarian's conversations stay per pod, pinned by the Ingress
