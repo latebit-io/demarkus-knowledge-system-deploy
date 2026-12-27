@@ -32,7 +32,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-knowledge-server
-        targetRevision: 0.107.0
+        targetRevision: 0.108.0
         helm:
           releaseName: knowledge
           values: |
@@ -270,7 +270,13 @@ spec:
               # change; rollback to 0.98.1 safe.
               # 0.106.0 (demarkus #828): no config or store change; sets GOMEMLIMIT.
               # 0.107.0 (demarkus #833): no config or store change; rollback safe.
-              tag: "0.107.0"
+              # 0.108.0 (demarkus #837): six tools gone or folded into
+              # mark_explore; library 0.58.4 calls none of them. The chart stops
+              # rendering toolProfile and the broker refuses the key, so chart
+              # and image move together, on rollback too: a 0.108.0 pod restarted
+              # mid-rollback fails to start, 0.107.0 reads both configs. No
+              # values or store format change.
+              tag: "0.108.0"
 
             # No pre-install Job: writes go through the gateway and the
             # federation deriver in process, so no world needs a token Secret.
