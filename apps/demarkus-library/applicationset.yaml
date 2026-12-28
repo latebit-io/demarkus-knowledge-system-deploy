@@ -55,7 +55,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-library
-        targetRevision: 0.58.6
+        targetRevision: 0.58.7
         helm:
           releaseName: demarkus-library
           values: |
@@ -444,8 +444,11 @@ spec:
             # world names; documents with %, ? or # in the name open; a
             # cancelled read keeps the reader's gateway session. No new
             # values; rollback to 0.58.5 safe.
+            # 0.58.7 (library #143): the model's thinking stays out of the
+            # librarian's answers; the "librarian ask" log line counts it as
+            # thinking_bytes. No new values; rollback to 0.58.6 safe.
             image:
-              tag: "0.58.6"
+              tag: "0.58.7"
 
             # Sessions cross replicas on the shared sealing key; the
             # librarian's conversations stay per pod, pinned by the Ingress
