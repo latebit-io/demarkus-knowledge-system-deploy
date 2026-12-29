@@ -32,7 +32,7 @@ spec:
       source:
         repoURL: ghcr.io/latebit-io/charts
         chart: demarkus-knowledge-server
-        targetRevision: 0.109.0
+        targetRevision: 0.110.0
         helm:
           releaseName: knowledge
           values: |
@@ -276,7 +276,7 @@ spec:
               # and image move together, on rollback too: a 0.108.0 pod restarted
               # mid-rollback fails to start, 0.107.0 reads both configs. No
               # values or store format change.
-              tag: "0.109.0"
+              tag: "0.110.0"
 
             # No pre-install Job: writes go through the gateway and the
             # federation deriver in process, so no world needs a token Secret.
